@@ -1,0 +1,150 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+#la web de la documentación (https://mihzuk.github.io/zarpa/), hecha con MkDocs y Material.
+#Usa las mismas páginas de docs/ que se leen en GitHub: herramientas/web.py les quita lo que solo
+#sirve allí y genera la referencia de funciones desde el código.
+#mkdocs.en.yml hace la versión en inglés (docs/en/), que se publica en /en/.
+#En local: pip install -e ".[web]" y mkdocs serve (o mkdocs serve -f mkdocs.en.yml)
+site_name: zarpa
+site_description: La librería de Python para crear bots de AltAmino.
+site_url: https://mihzuk.github.io/zarpa/
+repo_url: https://github.com/mihzuk/zarpa
+repo_name: mihzuk/zarpa
+edit_uri: edit/main/docs/
+copyright: MIT · zarpa no es un proyecto oficial de AltAmino ni de Anarchy.
+strict: true
+#la versión en inglés va aparte (mkdocs.en.yml)
+exclude_docs: |
+  en/
+
+theme:
+  name: material
+  language: es
+  font:
+    text: IBM Plex Sans
+    code: IBM Plex Mono
+  logo: imagenes/zarpa.svg
+  favicon: imagenes/zarpa.png
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - navigation.path
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+
+#el selector de idioma, arriba
+extra:
+  alternate:
+    - name: Español
+      link: /zarpa/
+      lang: [es, en]
+    - name: English
+      link: /zarpa/en/
+      lang: en
+
+extra_javascript:
+  - estilo/zarpa.js
+
+extra_css:
+  - estilo/zarpa.css
+
+hooks:
+  - herramientas/web.py
+
+nav:
+  - Inicio:
+      - README.md
+      - Tu primer bot: primer-bot.md
+      - Empezar: empezar.md
+      - ¿Cómo hago...?: preguntas.md
+  - Guías:
+      - Clientes: clientes.md
+      - Eventos y comandos: eventos.md
+      - Funciones: funciones.md
+      - Errores: errores.md
+      - Proxys: proxys.md
+      - Registro: registro.md
+      - Estabilidad y versiones: estabilidad.md
+  - Referencia:
+      - referencia/index.md
+      - Cliente de la cuenta: referencia/cuenta.md
+      - Cliente de una comunidad: referencia/comunidad.md
+      - Tiempo real: referencia/tiempo-real.md
+      - Objetos: referencia/objetos.md
+      - Argumentos: referencia/argumentos.md
+      - Excepciones: referencia/excepciones.md
+  #la otra plataforma: zarpa.anarchy (el selector de plataforma de la cabecera la separa de AltAmino)
+  - Anarchy:
+      - Bots de Anarchy: anarchy.md
+      - Referencia de Anarchy: referencia/anarchy.md
+
+plugins:
+  - search:
+      lang: [es, en]
+      #parte también los nombres de código: send_message se encuentra con «message», y getChat con «chat»
+      separator: '[\s\u200b\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+          options:
+            docstring_style: null
+            show_source: false
+            show_root_heading: false
+            show_root_toc_entry: false
+            show_object_full_path: false
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            members_order: source
+            filters: ["!^_"]
+            heading_level: 2
+            separate_signature: true
+            show_signature_annotations: true
+            signature_crossrefs: false
+            show_bases: false
+            merge_init_into_class: true
+            #en la web en español, cada función lleva delante su descripción en español
+            extensions:
+              - herramientas/griffe_es.py:Espanol
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      #anclas como las de GitHub (con tildes), para que los enlaces de docs/ valgan en los dos sitios
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+      #la clase language-x, para rotular cada bloque con su lenguaje
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg

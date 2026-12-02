@@ -1,0 +1,80 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zarpa"
+version = "0.19.0"
+description = "Librería de Python para crear bots de AltAmino (API, chat y websocket, síncrona y asíncrona) y de Anarchy."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "mihzuk" }]
+maintainers = [{ name = "mihzuk" }]
+requires-python = ">=3.11"
+keywords = ["altamino", "amino", "anarchy", "bot", "chatbot", "api", "websocket", "async"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Natural Language :: Spanish",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Communications :: Chat",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "aiofiles>=24.1",
+    "aiohttp>=3.10",
+    "aiohttp-socks>=0.9",
+    "colorama>=0.4.6",
+    "httpx[socks]>=0.27",
+    "websocket-client>=1.8",
+]
+
+[project.optional-dependencies]
+dev = ["ruff", "mypy", "types-aiofiles", "types-colorama", "build", "twine", "pip-audit", "coverage"]
+#la web de la documentación (mkdocs.yml)
+web = ["mkdocs>=1.6", "mkdocs-material>=9.6", "mkdocstrings[python]>=0.30"]
+
+[project.urls]
+Homepage = "https://github.com/mihzuk/zarpa"
+Repository = "https://github.com/mihzuk/zarpa"
+Issues = "https://github.com/mihzuk/zarpa/issues"
+Changelog = "https://github.com/mihzuk/zarpa/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["zarpa*"]
+
+#py.typed: los proyectos que usan zarpa ven sus tipos (PEP 561)
+[tool.setuptools.package-data]
+zarpa = ["py.typed"]
+
+#revisa los tipos de la librería (GitHub Actions lo pasa en cada push)
+[tool.coverage.run]
+source = ["zarpa"]
+
+[tool.coverage.report]
+fail_under = 100
+skip_covered = true
+show_missing = true
+
+[tool.mypy]
+files = ["zarpa"]
+python_version = "3.11"
+strict = true
+
+[tool.ruff]
+line-length = 200
+target-version = "py311"
+
+[tool.ruff.lint]
+#de momento, lo que rompe de verdad: errores de sintaxis, nombres sin definir e imports que no existen.
+#Se irá endureciendo a medida que se ordene el código heredado
+select = ["E9", "F63", "F7", "F82"]

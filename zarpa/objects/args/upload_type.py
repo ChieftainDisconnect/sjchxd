@@ -1,0 +1,23 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+from typing import Any
+class UploadType:
+	"""
+	file types to upload to amino servers
+
+	attributes:
+	
+	- audio
+	- image_jpg
+	- gif
+	- image_png
+
+	- all (list of all attributes)
+
+	"""
+	
+	audio: str = "audio/aac"
+	image_jpg: str = "image/jpg"
+	image_jpeg: str = "image/jpeg"
+	gif: str = "image/gif"
+	image_png: str = "image/png"
+	all: list[Any] = [audio, image_jpg, gif, image_png, image_jpeg]
